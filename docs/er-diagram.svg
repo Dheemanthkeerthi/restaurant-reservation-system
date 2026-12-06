@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="720" viewBox="0 0 1020 720" font-family="Arial, sans-serif" font-size="13">
+<rect width="1020" height="720" fill="white"/>
+<text x="40" y="26" font-size="18" font-weight="bold">ER Diagram - Restaurant Table Reservation and Menu Management System</text>
+<line x1="290" y1="103" x2="380" y2="136" stroke="#333" stroke-width="2"/>
+<text x="298" y="121" font-weight="bold" fill="#b00">1</text>
+<text x="362" y="128" font-weight="bold" fill="#b00">N</text>
+<line x1="290" y1="434" x2="380" y2="459" stroke="#333" stroke-width="2"/>
+<text x="298" y="452" font-weight="bold" fill="#b00">1</text>
+<text x="362" y="451" font-weight="bold" fill="#b00">N</text>
+<line x1="720" y1="434" x2="630" y2="459" stroke="#333" stroke-width="2"/>
+<text x="702" y="452" font-weight="bold" fill="#b00">1</text>
+<text x="638" y="451" font-weight="bold" fill="#b00">N</text>
+<rect x="40" y="40" width="250" height="126" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="40" y="40" width="250" height="30" fill="#cfe2f3" stroke="#333" stroke-width="2"/>
+<text x="165" y="60" text-anchor="middle" font-weight="bold" font-size="15">MenuCategory</text>
+<text x="50" y="88" fill="#1a5">PK categoryId</text>
+<text x="50" y="110" fill="#000">categoryName (UQ)</text>
+<text x="50" y="132" fill="#000">description</text>
+<text x="50" y="154" fill="#000">active</text>
+<rect x="380" y="40" width="250" height="192" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="380" y="40" width="250" height="30" fill="#cfe2f3" stroke="#333" stroke-width="2"/>
+<text x="505" y="60" text-anchor="middle" font-weight="bold" font-size="15">MenuItem</text>
+<text x="390" y="88" fill="#1a5">PK menuItemId</text>
+<text x="390" y="110" fill="#000">itemCode (UQ)</text>
+<text x="390" y="132" fill="#000">itemName</text>
+<text x="390" y="154" fill="#a50">FK categoryId</text>
+<text x="390" y="176" fill="#000">price</text>
+<text x="390" y="198" fill="#000">dietaryLabel</text>
+<text x="390" y="220" fill="#000">availabilityStatus</text>
+<rect x="40" y="360" width="250" height="148" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="40" y="360" width="250" height="30" fill="#cfe2f3" stroke="#333" stroke-width="2"/>
+<text x="165" y="380" text-anchor="middle" font-weight="bold" font-size="15">Customer</text>
+<text x="50" y="408" fill="#1a5">PK customerId</text>
+<text x="50" y="430" fill="#000">customerName</text>
+<text x="50" y="452" fill="#000">phone (UQ)</text>
+<text x="50" y="474" fill="#000">email</text>
+<text x="50" y="496" fill="#000">notes</text>
+<rect x="720" y="360" width="250" height="148" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="720" y="360" width="250" height="30" fill="#cfe2f3" stroke="#333" stroke-width="2"/>
+<text x="845" y="380" text-anchor="middle" font-weight="bold" font-size="15">DiningTable</text>
+<text x="730" y="408" fill="#1a5">PK tableId</text>
+<text x="730" y="430" fill="#000">tableNumber (UQ)</text>
+<text x="730" y="452" fill="#000">seatingCapacity</text>
+<text x="730" y="474" fill="#000">sectionName</text>
+<text x="730" y="496" fill="#000">tableStatus</text>
+<rect x="380" y="330" width="250" height="258" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="380" y="330" width="250" height="30" fill="#cfe2f3" stroke="#333" stroke-width="2"/>
+<text x="505" y="350" text-anchor="middle" font-weight="bold" font-size="15">Reservation</text>
+<text x="390" y="378" fill="#1a5">PK reservationId</text>
+<text x="390" y="400" fill="#000">reservationCode (UQ)</text>
+<text x="390" y="422" fill="#a50">FK customerId</text>
+<text x="390" y="444" fill="#a50">FK tableId</text>
+<text x="390" y="466" fill="#000">reservationDate</text>
+<text x="390" y="488" fill="#000">startTime</text>
+<text x="390" y="510" fill="#000">endTime</text>
+<text x="390" y="532" fill="#000">guestCount</text>
+<text x="390" y="554" fill="#000">status</text>
+<text x="390" y="576" fill="#000">specialRequest</text>
+<text x="40" y="640" font-weight="bold">Relationships (all mandatory, NOT NULL foreign keys - no optional relationships in this model):</text>
+<text x="40" y="662">MenuCategory 1 ---- N MenuItem   |   Customer 1 ---- N Reservation   |   DiningTable 1 ---- N Reservation</text>
+<text x="40" y="684" fill="#555">PK = primary key, FK = foreign key, UQ = unique constraint. "1" = one side, "N" = many side.</text>
+</svg>

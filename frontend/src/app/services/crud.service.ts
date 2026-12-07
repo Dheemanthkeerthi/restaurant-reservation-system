@@ -2,13 +2,22 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Observable, catchError, throwError } from 'rxjs';
 import { ApiError } from '../models';
 
-export const API_URL = 'http://localhost:8080/api';
+function resolveApiUrl(): string {
+  const configured = (globalThis as any)?.__env?.apiUrl;
+  const raw = typeof configured === 'string' && configured.trim()
+    ? configured.trim()
+    : 'http://localhost:8080/api';
+  const cleaned = raw.replace(/\/+$/, '');
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+export const API_URL = resolveApiUrl();
 
 /** Converts any HTTP failure into an ApiError the pages can display. */
 export function handleError(err: HttpErrorResponse): Observable<never> {
   let apiError: ApiError;
   if (err.status === 0) {
-    apiError = { message: 'Cannot reach the server. Is the Spring Boot backend running on port 8080?' };
+    apiError = { message: `Cannot reach the API server (${API_URL}). Please check that the Spring Boot backend is running.` };
   } else {
     apiError = {
       status: err.status,

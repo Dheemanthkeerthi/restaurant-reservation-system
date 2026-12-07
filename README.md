@@ -4,10 +4,15 @@ Angular 17 + Spring Boot 3 (Java 17) + MySQL 8 application for managing the menu
 table reservations of one restaurant location. Out of scope: online ordering, payments, delivery, POS billing,
 kitchen operations and security.
 
+## Live Deployment (Railway)
+- **Live Web App (Angular 17 + Nginx):** https://frontend-production-09a44e2d.up.railway.app
+- **Live REST API (Spring Boot 3.2.5):** https://backend-production-d79fed93.up.railway.app/api
+- **Database:** Managed MySQL 8.0 on Railway (private internal networking, auto-seeded via `APP_SEED_DATA=true`)
+
 ```
 restaurant-reservation-system/
-├── backend/    Spring Boot REST API (controller -> service -> Spring Data JPA repository)
-├── frontend/   Angular application (standalone components, Router, reactive forms, HttpClient, Bootstrap)
+├── backend/    Spring Boot REST API (controller -> service -> Spring Data JPA repository, Dockerfile)
+├── frontend/   Angular application (standalone components, Router, reactive forms, HttpClient, Bootstrap, Dockerfile + Nginx)
 ├── database/   schema.sql, sample-data.sql, verify-queries.sql
 ├── postman/    restaurant-api.postman_collection.json
 └── docs/       er-diagram.png / er-diagram.svg
